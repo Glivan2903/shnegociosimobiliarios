@@ -178,6 +178,27 @@
     </main>
 
     <!-- Footer -->
+    
+    <section id="contato-form-section" style="padding: 60px 20px; background-color: var(--bg-light, #f9f9f9); text-align: center;">
+        <div style="max-width: 600px; margin: 0 auto; background: var(--white, #fff); padding: 40px; border-radius: 15px; box-shadow: 0 10px 30px rgba(0,0,0,0.1);">
+            <h2 style="margin-bottom: 20px; color: var(--primary, #333);">Fale Conosco</h2>
+            <p style="margin-bottom: 30px; color: #666;">Preencha os dados abaixo e fale diretamente com nossa equipe no WhatsApp.</p>
+            <form id="whatsappForm" style="display: flex; flex-direction: column; gap: 20px; text-align: left;">
+                <div>
+                    <label for="nome_wa" style="font-weight: 600; margin-bottom: 8px; display: block;">Nome Completo</label>
+                    <input type="text" id="nome_wa" placeholder="Seu nome" required style="width: 100%; padding: 12px; border: 1px solid #ddd; border-radius: 8px; font-family: inherit;">
+                </div>
+                <div>
+                    <label for="mensagem_wa" style="font-weight: 600; margin-bottom: 8px; display: block;">Mensagem</label>
+                    <textarea id="mensagem_wa" placeholder="Como podemos ajudar?" rows="4" required style="width: 100%; padding: 12px; border: 1px solid #ddd; border-radius: 8px; font-family: inherit; resize: vertical;"></textarea>
+                </div>
+                <button type="submit" style="background-color: #25D366; color: white; border: none; padding: 15px; border-radius: 8px; font-size: 1.1rem; font-weight: 600; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 10px; transition: opacity 0.3s;">
+                    <i class="fab fa-whatsapp"></i> Enviar para o WhatsApp
+                </button>
+            </form>
+        </div>
+    </section>
+
     <footer class="footer">
         <div class="container footer-content">
             <div class="footer-brand">
@@ -225,5 +246,20 @@
     </div>
 
     <script src="script.js" defer></script>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            var waForm = document.getElementById('whatsappForm');
+            if(waForm) {
+                waForm.addEventListener('submit', function(e) {
+                    e.preventDefault();
+                    var nome = document.getElementById('nome_wa').value;
+                    var msg = document.getElementById('mensagem_wa').value;
+                    var texto = "Olá, me chamo " + nome + ". " + msg;
+                    window.open("https://wa.me/5517988416253?text=" + encodeURIComponent(texto), "_blank");
+                });
+            }
+        });
+    </script>
 </body>
 </html>
